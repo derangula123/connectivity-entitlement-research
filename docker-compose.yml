@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: connectivity-research-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: connectivity_research
+      POSTGRES_USER: connectivity_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your .env file}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - connectivity_research_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U connectivity_user -d connectivity_research"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  connectivity_research_data:

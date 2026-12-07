@@ -1,0 +1,2 @@
+ALTER TABLE quota_accounts
+ADD COLUMN IF NOT EXISTS expires_at TIMESTAMPTZ;
